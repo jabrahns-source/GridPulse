@@ -1,0 +1,32 @@
+<html>
+<head>
+<title>GridPulse - Kerna-Ledger Live Demo</title>
+<style>body { font-family: monospace; background: #000; color: #0f0; padding: 20px; }</style>
+</head>
+<body>
+<h1>Kerna-Ledger VCI GridPulse Demo</h1>
+<p>Generating cryptographically signed Scope 2 receipt for SB 253 compliance...</p>
+<div id="receipt">Loading signed receipt...</div>
+<div id="clock">Penalty clock: calculating...</div>
+<script>
+// Simulated Ed25519 signed receipt
+setTimeout(() => {
+  document.getElementById('receipt').innerHTML = `
+    <pre>
+Scope 2 Emissions Receipt
+Verified by Kerna-Ledger VCI
+Signature: ed25519:0xDEADBEEF... (valid)
+Timestamp: ${new Date().toISOString()}
+    </pre>
+  `;
+}, 1500);
+
+// Live penalty clock
+let time = 3600;
+setInterval(() => {
+  time--;
+  document.getElementById('clock').innerHTML = `Penalty clock: ${Math.floor(time/60)}m ${time%60}s until SB 253 fine`;
+}, 1000);
+</script>
+</body>
+</html>
