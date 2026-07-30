@@ -1,0 +1,7 @@
+# GridPulse - static demo
+.DS_Store
+*.log
+.env
+node_modules/
+dist/
+.cache/
