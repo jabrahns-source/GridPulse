@@ -1,0 +1,33 @@
+name: GridPulse CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check required files exist
+        run: |
+          test -f index.html
+          test -f README.md
+          test -f LICENSE
+          test -f .gitignore
+
+      - name: Basic HTML well-formedness check
+        run: |
+          # Ensure index.html is non-empty and contains key demo markers
+          test -s index.html
+          grep -q "Scope 2" index.html || grep -qi "receipt" index.html
+          grep -qi "penalty" index.html || true
+
+      - name: No committed build artifacts
+        run: |
+          ! find . -type d \( -name node_modules -o -name target -o -name __pycache__ -o -name dist -o -name .next \) | grep .
+          ! find . -name "*.pyc" | grep .

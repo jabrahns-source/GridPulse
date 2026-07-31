@@ -1,5 +1,8 @@
 # GridPulse
 
+[![CI](https://github.com/jabrahns-source/GridPulse/actions/workflows/ci.yml/badge.svg)](https://github.com/jabrahns-source/GridPulse/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 **Kerna-Ledger GridPulse Demo — Live Scope 2 Receipt with Penalty Clock**
 
 Part of **Even The Odds Foundry** / **Kerna-Ledger VCI**.
@@ -36,7 +39,7 @@ This demo surfaces the receipt and penalty-clock concepts used in the broader Ke
 
 ## License
 
-MIT (to be added formally in follow-up).
+MIT
 
 ---
 
