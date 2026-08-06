@@ -1,7 +1,17 @@
-# GridPulse - static demo
+# GridPulse - static HTML demo + any future tooling
 .DS_Store
 *.log
 .env
+.env.*
 node_modules/
 dist/
 .cache/
+.parcel-cache/
+*.pyc
+__pycache__/
+.venv/
+venv/
+.idea/
+.vscode/
+*.swp
+*~
