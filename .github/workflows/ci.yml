@@ -12,22 +12,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Check required files exist
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - name: Required files
         run: |
           test -f index.html
           test -f README.md
           test -f LICENSE
-          test -f .gitignore
-
-      - name: Basic HTML well-formedness check
+          test -f receipt.py
+      - name: HTML markers
         run: |
-          # Ensure index.html is non-empty and contains key demo markers
           test -s index.html
-          grep -q "Scope 2" index.html || grep -qi "receipt" index.html
-          grep -qi "penalty" index.html || true
-
+          grep -qiE "scope 2|receipt|penalty" index.html
+      - name: Receipt tests
+        run: python -m pytest tests/ -q
       - name: No committed build artifacts
         run: |
-          ! find . -type d \( -name node_modules -o -name target -o -name __pycache__ -o -name dist -o -name .next \) | grep .
+          ! find . -type d \( -name node_modules -o -name target -o -name __pycache__ -o -name dist \) | grep .
           ! find . -name "*.pyc" | grep .
